@@ -56,13 +56,15 @@ def vote():
 # 3. 排行榜與搜尋功能
 @app.route('/ranking')
 def ranking():
-    # ... (略) ...
+    # 取得搜尋關鍵字
+    search_query = request.args.get('search', '')
+    
+    # 根據是否有搜尋關鍵字來撈取資料庫
+    if search_query:
+        # 如果有搜尋，就模糊比對名稱，並依照分數 (elo_rating) 由高到低排序
+        characters = Character.query.filter(Character.name.ilike(f'%{search_query}%')).order_by(Character.elo_rating.desc()).all()
+    else:
+        # 如果沒有搜尋，就直接撈取所有角色，並依照分數由高到低排序
+        characters = Character.query.order_by(Character.elo_rating.desc()).all()
+        
     return render_template('ranking.html', characters=characters, search_query=search_query)
-
-# 👇 把這兩行移出來，放在這裡 👇
-with app.app_context():
-    db.create_all()
-    # 把 os.system 那段刪掉！
-
-if __name__ == '__main__':
-    app.run(debug=True)
