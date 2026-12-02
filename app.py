@@ -62,11 +62,7 @@ def ranking():
 # 👇 把這兩行移出來，放在這裡 👇
 with app.app_context():
     db.create_all()
-    
-    # 👇 新增這段：檢查資料庫是不是空的 👇
-    if Character.query.count() == 0:
-        print("偵測到空資料庫，正在自動執行 setup_db.py...")
-        os.system('python setup_db.py')
+    # 把 os.system 那段刪掉！
 
 if __name__ == '__main__':
     app.run(debug=True)
