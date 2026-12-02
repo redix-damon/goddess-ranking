@@ -55,27 +55,13 @@ def vote():
 # 3. 排行榜與搜尋功能
 @app.route('/ranking')
 def ranking():
-    search_query = request.args.get('search') # 獲取搜尋關鍵字
-    
-    if search_query:
-        # (滿足重點 4：輸入名字查看排名)
-        characters = Character.query.filter(Character.name.ilike(f'%{search_query}%')).order_by(Character.elo_score.desc()).all()
-    else:
-        # 預設顯示前 20 名
-        characters = Character.query.order_by(Character.elo_score.desc()).limit(20).all()
-        
-    # --- 新增的邏輯：為每個要顯示的角色計算「真實排名」 ---
-    for char in characters:
-        # 查詢資料庫中，elo_score 大於當前角色 elo_score 的人數有幾個
-        higher_score_count = Character.query.filter(Character.elo_score > char.elo_score).count()
-        # 真實排名 = 比她高分的人數 + 1 (例如有 15 個人比她高分，她就是第 16 名)
-        char.rank = higher_score_count + 1
-    # --------------------------------------------------------
-        
+    # ... (略) ...
     return render_template('ranking.html', characters=characters, search_query=search_query)
 
+# 👇 把這兩行移出來，放在這裡 👇
+with app.app_context():
+    db.create_all()
+
+# 這裡只保留 app.run
 if __name__ == '__main__':
-    # 建立應用程式上下文並啟動
-    with app.app_context():
-        db.create_all()
     app.run(debug=True)
