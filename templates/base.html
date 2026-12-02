@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cyber Goddess Rating</title>
+    <!-- 引入 Tailwind CSS 讓排版變簡單 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 text-gray-800 font-sans">
+
+    <!-- 導覽列 -->
+    <nav class="bg-indigo-600 text-white p-4 shadow-md">
+        <div class="max-w-4xl mx-auto flex justify-between items-center">
+            <a href="/" class="text-xl font-bold">✨ Cyber Goddess Rating</a>
+            <div>
+                <a href="/" class="mr-4 hover:text-indigo-200">Vote</a>
+                <a href="/ranking" class="hover:text-indigo-200">Ranking</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 贊助商廣告區塊 (滿足重點 2：方便加入贊助商連結) -->
+    <div class="max-w-4xl mx-auto mt-4 bg-yellow-100 border-l-4 border-yellow-500 text-yellow-700 p-4 text-center shadow-sm">
+        <p class="font-bold">🌟 Sponsored Recommendation 🌟</p>
+        <p>Want to meet real girls? <a href="https://你的聯盟行銷連結.com" target="_blank" class="text-blue-600 underline font-bold">Click here to download the hottest dating app.</a></p>
+    </div>
+
+    <!-- 主要內容區塊 -->
+    <main class="max-w-4xl mx-auto mt-8 p-4">
+        {% block content %}{% endblock %}
+    </main>
+
+</body>
+</html>

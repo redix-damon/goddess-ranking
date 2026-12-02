@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="bg-white p-6 rounded-lg shadow-md">
+    <h2 class="text-2xl font-bold mb-6 text-center">🏆 Goddess Leaderboard</h2>
+
+    <!-- 搜尋框 (滿足重點 4：網民可以輸入名字查看排名) -->
+    <form action="/ranking" method="GET" class="mb-6 flex justify-center">
+        <input type="text" name="search" placeholder="Enter name to search..." value="{{ search_query or '' }}" class="border border-gray-300 rounded-l-lg px-4 py-2 w-64 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+        <button type="submit" class="bg-indigo-600 text-white px-4 py-2 rounded-r-lg hover:bg-indigo-700">Search</button>
+    </form>
+
+    <!-- 排行榜表格 -->
+    <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+            <thead>
+                <tr class="bg-gray-200">
+                    <th class="p-3 border-b">Rank</th>
+                    <th class="p-3 border-b">Photo</th>
+                    <th class="p-3 border-b">Name</th>
+                    <th class="p-3 border-b">Elo Score</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for char in characters %}
+                <tr class="hover:bg-gray-50">
+                    <!-- ✅ 這裡已經將 loop.index 修改為 char.rank -->
+                    <td class="p-3 border-b font-bold text-indigo-600">#{{ char.rank }}</td>
+                    <td class="p-3 border-b">
+                        <img src="{{ char.image_url }}" class="w-16 h-16 object-cover rounded-full shadow-sm">
+                    </td>
+                    <td class="p-3 border-b font-semibold">{{ char.name }}</td>
+                    <td class="p-3 border-b">{{ char.elo_score | round(1) }}</td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="4" class="p-4 text-center text-gray-500">找不到符合的結果。</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
