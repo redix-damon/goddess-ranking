@@ -1,6 +1,7 @@
 from flask import Flask, render_template, request, redirect, url_for
 from flask_sqlalchemy import SQLAlchemy
 import math
+import os  # <--- 新增這行
 
 app = Flask(__name__)
 # 設定 SQLite 資料庫檔案名稱
@@ -61,7 +62,11 @@ def ranking():
 # 👇 把這兩行移出來，放在這裡 👇
 with app.app_context():
     db.create_all()
+    
+    # 👇 新增這段：檢查資料庫是不是空的 👇
+    if Character.query.count() == 0:
+        print("偵測到空資料庫，正在自動執行 setup_db.py...")
+        os.system('python setup_db.py')
 
-# 這裡只保留 app.run
 if __name__ == '__main__':
     app.run(debug=True)
